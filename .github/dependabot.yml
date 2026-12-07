@@ -1,0 +1,23 @@
+# Workflow actions (pinned by commit SHA and their release, # vX.Y.Z), weekly.
+# Major updates of images and actions come in their own grouped pull request,
+# apart from the minor and patch updates, so a major jump is never merged by accident.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      github-actions-major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
+    commit-message:
+      prefix: "ci"
