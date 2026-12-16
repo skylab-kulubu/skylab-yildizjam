@@ -1,4 +1,5 @@
-# Workflow actions (pinned by commit SHA and their release, # vX.Y.Z), weekly.
+# Workflow actions (pinned by commit SHA and their release, # vX.Y.Z) and the
+# Dockerfile's base images, weekly.
 # Major updates of images and actions come in their own grouped pull request,
 # apart from the minor and patch updates, so a major jump is never merged by accident.
 version: 2
@@ -21,3 +22,22 @@ updates:
           - "major"
     commit-message:
       prefix: "ci"
+  # Base images in the Dockerfile, weekly; major updates in their own grouped pull request.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      docker-images:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      docker-images-major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
+    commit-message:
+      prefix: "build"
